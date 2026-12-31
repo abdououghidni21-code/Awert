@@ -3,551 +3,150 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08051b">
-<title>Yaqeen's Secret Universe 💜</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى يقين 💜</title>
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
- min-height:100vh;
- background:#070518;
- color:white;
+ margin:0;min-height:100vh;color:white;
  font-family:Tahoma,Arial,sans-serif;
- overflow-x:hidden;
-}
-
-#space{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:0;
-}
-
-.glow{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:1;
- background:
- radial-gradient(circle at 15% 20%,#542a8b55,transparent 35%),
- radial-gradient(circle at 85% 75%,#a13d9d33,transparent 40%);
-}
-
-.container{
- position:relative;
- z-index:2;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:25px 15px;
-}
-
-.card{
- width:100%;
- max-width:470px;
- padding:30px 20px;
+ background:radial-gradient(ellipse at top,#48245f,#100c20 70%,#05040b);
  text-align:center;
- background:rgba(18,12,43,.88);
- border:1px solid #b68aff55;
- border-radius:28px;
- box-shadow:0 0 50px #a45bff25;
- backdrop-filter:blur(15px);
 }
-
-.logo{
- color:#d6b8ff;
- letter-spacing:5px;
- font-size:12px;
- direction:ltr;
+.card{
+ width:92%;max-width:440px;margin:25px auto;
+ padding:25px 18px;border-radius:28px;
+ background:#ffffff0c;border:1px solid #ffffff30;
+ box-shadow:0 0 45px #b56aff25;
 }
-
-.title{
- font-size:39px;
- margin:17px 0 10px;
- color:#e9ceff;
- text-shadow:0 0 25px #c28aff;
- direction:ltr;
+h1{color:#e6c1ff;font-size:35px}
+.sub{color:#cbbbdc;line-height:2}
+.count-title{color:#d9baff;margin:22px 0 12px}
+.countdown{
+ display:flex;justify-content:center;gap:8px;
+ direction:ltr;margin-bottom:20px;
 }
-
-.subtitle{
- color:#c9c1df;
- font-size:14px;
- line-height:2;
+.unit{
+ flex:1;min-width:0;padding:13px 3px;
+ border-radius:14px;background:#ffffff12;
+ border:1px solid #ffffff25;
 }
-
-.orbit{
- width:155px;
- height:155px;
- margin:27px auto;
- border:1px solid #bd91ff55;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
- animation:orbit 18s linear infinite;
+.num{font-size:25px;font-weight:bold;color:#e6c1ff}
+.unit small{display:block;color:#cbbbdc;margin-top:7px;font-size:11px}
+.photo{
+ position:relative;width:100%;height:390px;
+ margin:25px auto 15px;overflow:hidden;
+ border-radius:22px;border:2px solid #d9aaff;
+ box-shadow:0 0 30px #bd7aff55;
 }
-
-@keyframes orbit{
- to{transform:rotate(360deg)}
-}
-
-.planet{
- width:75px;
- height:75px;
- border-radius:50%;
- background:radial-gradient(
-  circle at 30% 25%,
-  #fff,#cba4ff 25%,#7739bd 65%,#241044
- );
- box-shadow:0 0 35px #b77aff;
-}
-
-.moon{
- position:absolute;
- top:8px;
- left:18px;
- font-size:22px;
-}
-
-#countdown{
- margin:20px 0;
- padding:18px 8px;
- background:#ffffff0d;
- border:1px solid #b68aff33;
- border-radius:17px;
- color:#f0ddff;
- font-size:17px;
- font-weight:bold;
- line-height:1.8;
-}
-
-.small-text{
- color:#aaa0cb;
- font-size:12px;
- line-height:2;
-}
-
-#arrival,#letter{
- display:none;
- animation:appear 1.5s ease;
-}
-
-@keyframes appear{
- from{
-  opacity:0;
-  transform:translateY(25px);
-  filter:blur(7px);
- }
- to{
-  opacity:1;
-  transform:translateY(0);
-  filter:blur(0);
- }
-}
-
-/* صورة كلارك */
-
-.actor-frame{
- width:100%;
- max-width:300px;
- height:350px;
- margin:22px auto;
- overflow:hidden;
- border-radius:25px;
- border:2px solid #d6aaff;
- box-shadow:0 0 40px #a16aff88;
-}
-
-.actor{
- width:100%;
- height:100%;
- object-fit:cover;
+.photo img{
+ width:100%;height:100%;object-fit:cover;
  object-position:center 35%;
- display:block;
 }
-
-.actor-name{
- color:#e6caff;
- font-size:24px;
- margin:12px 0;
- direction:ltr;
+.envelope{
+ position:absolute;bottom:17px;left:50%;
+ transform:translateX(-50%);
+ width:175px;height:112px;
+ border:2px solid #f0d4ff;border-radius:12px;
+ background:linear-gradient(145deg,#d9a3ff,#8d51c7);
+ color:#fff;font-size:43px;
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;box-shadow:0 0 25px #e5baff;
+ animation:float 2s infinite ease-in-out;
 }
-
-.dialogue{
- color:#ddd2f7;
- font-size:15px;
- line-height:2.1;
- margin:12px 0;
+.envelope:after{
+ content:"اضغطي هنا 💌";
+ position:absolute;bottom:8px;
+ font-size:12px;font-weight:bold;
 }
-
-button{
- display:block;
- width:100%;
- max-width:290px;
- margin:20px auto 5px;
- padding:15px 18px;
- border:1px solid #e3c5ff88;
- border-radius:35px;
- background:linear-gradient(110deg,#7042c8,#c15cbb);
- color:white;
- font-size:16px;
- font-weight:bold;
- box-shadow:0 0 25px #a66aff55;
- cursor:pointer;
- transition:.3s;
+@keyframes float{
+ 0%,100%{transform:translate(-50%,0)}
+ 50%{transform:translate(-50%,-9px)}
 }
-
-button:active{
- transform:scale(.96);
+#letter{display:none;animation:appear 1s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.letter-icon{
- font-size:55px;
- margin:15px 0;
+.message{
+ margin-top:20px;padding:20px;
+ border-radius:18px;background:#ffffff12;
+ border:1px solid #ffffff25;
+ line-height:2.3;color:#f4e9ff;
 }
-
-.letter-title{
- color:#e9d4ff;
- font-size:24px;
- margin:15px 0;
-}
-
-.letter-box{
- background:#ffffff0c;
- border:1px solid #c5a2ff44;
- border-radius:20px;
- padding:22px 17px;
- color:#eee5ff;
- font-size:15px;
- line-height:2.3;
- margin-top:20px;
-}
-
-.signature{
- color:#d5b5ff;
- font-size:14px;
- margin-top:22px;
- direction:ltr;
-}
-
-.footer{
- color:#9185b3;
- font-size:11px;
- margin-top:25px;
-}
-
-.particle{
- position:fixed;
- pointer-events:none;
- z-index:5;
- animation:particle 2s ease-out forwards;
-}
-
-@keyframes particle{
- to{
-  transform:translateY(-130px) scale(.2);
-  opacity:0;
- }
-}
+.signature{color:#dfbaff;margin-top:20px}
 </style>
 </head>
-
 <body>
 
-<canvas id="space"></canvas>
-<div class="glow"></div>
-
-<div class="container">
 <main class="card">
+<h1>إلى يقين 💜</h1>
+<div class="sub">كلارك عنده شيء خاص حاب يوصلهولك ✨</div>
 
-<div class="logo">A SECRET GALAXY</div>
+<div class="count-title">🎆 العد التنازلي لبداية 2027</div>
 
-<h1 class="title">YAQEEN</h1>
-
-<div class="subtitle">
-A universe made of stars,<br>
-and a surprise made just for you.
+<div class="countdown">
+ <div class="unit"><div class="num" id="days">00</div><small>يوم</small></div>
+ <div class="unit"><div class="num" id="hours">00</div><small>ساعة</small></div>
+ <div class="unit"><div class="num" id="minutes">00</div><small>دقيقة</small></div>
+ <div class="unit"><div class="num" id="seconds">00</div><small>ثانية</small></div>
 </div>
 
-<div class="orbit">
- <div class="planet"></div>
- <div class="moon">✨</div>
-</div>
-
-<div id="countdown">
-جاري تحضير المفاجأة...
-</div>
-
-<div class="small-text" id="waiting">
-Something special is waiting for you...
-</div>
-
-<!-- ظهور كلارك -->
-
-<section id="arrival">
-
-<h2 style="color:#e8d2ff">
-Someone has a message for you...
-</h2>
-
-<div class="actor-frame">
-<img
- class="actor"
- src="Screenshot_20261231-221440.png"
- alt="Clark Kent"
->
-</div>
-
-<div class="actor-name">
-CLARK KENT ♡
-</div>
-
-<div class="dialogue">
-مرحباً يقين... ✨
-<br>
-سمعت أنك تحبين عالم Smallville!
-<br>
-ولهذا عندي لك رسالة صغيرة.
-</div>
-
-<button onclick="openLetter()">
-💌 افتحي رسالتك
-</button>
-
-<div class="small-text">
-A little surprise from your favorite universe.
-</div>
-
+<section id="start">
+ <div class="photo">
+  <img src="Screenshot_20261231-221440.png" alt="Clark Kent">
+  <button class="envelope" onclick="openLetter()" aria-label="افتحي الرسالة">💌</button>
+ </div>
+ <div class="sub">اضغطي على الرسالة اللي قدّام كلارك باش تكتشفي المفاجأة 🌷</div>
 </section>
-
-<!-- الرسالة -->
 
 <section id="letter">
-
-<div class="letter-icon">💜🌌</div>
-
-<h2 class="letter-title">
-Happy New Year, Yaqeen!
-</h2>
-
-<div class="letter-box">
-
-إلى يقين... 💜
-
-<br><br>
-
-في هذا الكون الواسع، توجد ملايين النجوم،
-لكن اليوم قررت أن أصنع مجرة صغيرة
-تحمل اسمك أنتِ.
-
-<br><br>
-
-مع بداية عام 2027،
-نتمنى لك سنة مليئة بالسعادة،
-والنجاحات، واللحظات الجميلة.
-
-<br><br>
-
-أتمنى أن تتحقق أحلامك،
-وأن تجدي في كل يوم سبباً جديداً للابتسام.
-
-<br><br>
-
-خليك دائماً متألقة،
-ولا تتوقفي عن الحلم،
-فأجمل النجوم هي التي تواصل التألق.
-
-<br><br>
-
-<strong>كل عام وأنتِ بخير يا يقين! ✨</strong>
-
-</div>
-
-<div class="signature">
-From your little universe ♡
-</div>
-
+ <div style="font-size:55px">💌✨</div>
+ <h2 style="color:#e8c5ff">Happy New Year, Yaqeen!</h2>
+ <div class="message">
+  إلى يقين الجميلة 💜
+  <br><br>
+  سنة جديدة سعيدة عليكِ!
+  أتمنى أن تكون هذه السنة مليئة بالفرح
+  والنجاحات واللحظات الجميلة.
+  <br><br>
+  أتمنى أن تتحقق أمنياتك واحدة تلو الأخرى،
+  وأن تجدي دائماً أسباباً كثيرة للابتسام.
+  <br><br>
+  خلي أحلامك كبيرة، وثقي أن الأيام الجميلة
+  ما زالت تحمل لك الكثير من المفاجآت.
+  <br><br>
+  كل عام وأنتِ بخير يا يقين! 🌷
+ </div>
+ <div class="signature">A little surprise made for you ♡</div>
 </section>
-
-<div class="footer">
-MADE WITH A LITTLE GALAXY MAGIC ✨
-</div>
-
 </main>
-</div>
 
 <script>
-
-// خلفية النجوم
-
-const canvas=document.getElementById("space");
-const ctx=canvas.getContext("2d");
-
-let stars=[];
-
-function resize(){
-
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
-
- ctx.setTransform(
-  devicePixelRatio,0,0,
-  devicePixelRatio,0,0
- );
-
- stars=[];
-
- for(let i=0;i<190;i++){
-
-  stars.push({
-   x:Math.random()*innerWidth,
-   y:Math.random()*innerHeight,
-   radius:Math.random()*1.7+.3,
-   phase:Math.random()*7,
-   speed:Math.random()*.02+.005
-  });
-
- }
-}
-
-resize();
-window.addEventListener("resize",resize);
-
-function draw(){
-
- ctx.clearRect(0,0,innerWidth,innerHeight);
-
- stars.forEach(star=>{
-
-  star.phase+=star.speed;
-
-  let opacity=
-   .25+Math.abs(Math.sin(star.phase))*.75;
-
-  ctx.beginPath();
-
-  ctx.fillStyle=
-   `rgba(224,205,255,${opacity})`;
-
-  ctx.arc(
-   star.x,
-   star.y,
-   star.radius,
-   0,
-   Math.PI*2
-  );
-
-  ctx.fill();
-
- });
-
- requestAnimationFrame(draw);
-}
-
-draw();
-
-
-// موعد ظهور المفاجأة
-// منتصف الليل بتوقيت الهاتف
-
-const target=new Date(2027,0,1,0,0,0);
+const target=new Date(2027,0,1,0,0,0).getTime();
 
 function updateCountdown(){
+ const now=Date.now();
+ let diff=Math.max(0,target-now);
 
- const difference=target-new Date();
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor((diff%86400000)/3600000);
+ const m=Math.floor((diff%3600000)/60000);
+ const s=Math.floor((diff%60000)/1000);
 
- if(difference<=0){
-
-  document.getElementById("countdown").style.display="none";
-  document.getElementById("waiting").style.display="none";
-  document.getElementById("arrival").style.display="block";
-
-  return;
- }
-
- const days=Math.floor(difference/86400000);
- const hours=Math.floor(difference%86400000/3600000);
- const minutes=Math.floor(difference%3600000/60000);
- const seconds=Math.floor(difference%60000/1000);
-
- document.getElementById("countdown").textContent=
- `${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
-
+ document.getElementById("days").textContent=String(d).padStart(2,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
 }
-
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-
-// فتح الرسالة
-
 function openLetter(){
-
- document.getElementById("arrival").style.display="none";
+ document.getElementById("start").style.display="none";
  document.getElementById("letter").style.display="block";
-
- createParticles();
-
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
-
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-
-// مؤثرات احتفالية
-
-function createParticles(){
-
- const symbols=["✨","💜","⭐","🌟","💫","💖"];
-
- for(let i=0;i<40;i++){
-
-  const particle=document.createElement("div");
-
-  particle.className="particle";
-
-  particle.textContent=
-   symbols[Math.floor(Math.random()*symbols.length)];
-
-  particle.style.left=Math.random()*100+"%";
-  particle.style.top=(50+Math.random()*40)+"%";
-  particle.style.fontSize=(15+Math.random()*20)+"px";
-
-  document.body.appendChild(particle);
-
-  setTimeout(()=>{
-   particle.remove();
-  },2200);
-
- }
-
-}
-
-
-// وضع التجربة الفورية
-
-const params=new URLSearchParams(location.search);
-
-if(params.get("preview")==="1"){
-
- document.getElementById("countdown").style.display="none";
- document.getElementById("waiting").style.display="none";
- document.getElementById("arrival").style.display="block";
-
-}
-
 </script>
-
 </body>
 </html>
