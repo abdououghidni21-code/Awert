@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إلى زهرة 🌸</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;overflow:hidden;
+ font-family:Tahoma,Arial,sans-serif;
+ color:#fff;text-align:center;
+ background:
+ radial-gradient(ellipse at 20% 20%,#ffb7d5 0%,transparent 35%),
+ radial-gradient(ellipse at 85% 80%,#bd9bdf 0%,transparent 40%),
+ linear-gradient(145deg,#38152f,#71375b,#281b43);
+}
+.flowers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flower{
+ position:absolute;opacity:.75;
+ animation:fall linear infinite;
+ filter:drop-shadow(0 0 8px #ffc6e8);
+}
+@keyframes fall{
+ 0%{transform:translateY(-12vh) rotate(0deg);opacity:0}
+ 15%{opacity:.8}
+ 100%{transform:translateY(115vh) rotate(360deg);opacity:0}
+}
+.card{
+ position:relative;z-index:2;
+ width:100%;max-width:440px;
+ padding:32px 22px;
+ border:1px solid #ffffff65;
+ border-radius:30px;
+ background:#ffffff20;
+ backdrop-filter:blur(12px);
+ box-shadow:0 15px 55px #1c092b70;
+}
+.bigflower{font-size:55px;animation:sway 3s infinite ease-in-out}
+@keyframes sway{50%{transform:rotate(12deg) scale(1.08)}}
+h1{font-size:38px;color:#ffe0f0;margin:12px 0}
+.subtitle{color:#ffe4f3;font-size:15px}
+#timer{
+ margin:25px 0;padding:17px 8px;
+ border-radius:18px;background:#ffffff20;
+ color:#fff0fa;font-size:22px;font-weight:bold
+}
+#message{display:none;animation:show 1.5s ease}
+@keyframes show{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.message{
+ margin-top:20px;padding:20px;
+ border-radius:20px;background:#ffffff20;
+ line-height:2.1;font-size:17px
+}
+.footer{margin-top:22px;font-size:12px;color:#ffe0f0}
+</style>
+</head>
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="card">
+ <div class="bigflower">🌸</div>
+ <h1>إلى زهرة</h1>
+ <div class="subtitle">هناك مفاجأة صغيرة تنتظرك...</div>
+
+ <div id="timer">جاري الحساب...</div>
+
+ <div id="message">
+  <div class="bigflower">💐</div>
+  <h2>عام سعيد يا زهرة! 🌷</h2>
+  <div class="message">
+   مع بداية سنة جديدة، حبيت نبعثلك كلمات بسيطة من القلب ❤️
+   <br><br>
+   نتمنالك سنة تشبه جمال الزهور،
+   مليئة بالفرح والنجاح والأيام الحلوة.
+   <br><br>
+   إن شاء الله كل يوم فيها يحمللك
+   سبب جديد باش تبتسمي،
+   وكل أمنياتك تلقى طريقها للتحقيق.
+   <br><br>
+   **كل عام وأنتِ بخير يا زهرة!** 🌸
+  </div>
+ </div>
+
+ <div class="footer">A little flower for a special day 🌺</div>
+</div>
+
+<script>
+// زهور وبتلات متحركة
+const container=document.getElementById("flowers");
+const symbols=["🌸","🌷","🌺","🌼","💮","🪷"];
+for(let i=0;i<35;i++){
+ const f=document.createElement("div");
+ f.className="flower";
+ f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ f.style.left=Math.random()*100+"%";
+ f.style.fontSize=(17+Math.random()*22)+"px";
+ f.style.animationDuration=(7+Math.random()*12)+"s";
+ f.style.animationDelay=(-Math.random()*15)+"s";
+ container.appendChild(f);
+}
+
+// منتصف الليل حسب ساعة الهاتف
+const target=new Date(2027,0,1,0,0,0);
+
+function update(){
+ const diff=target-new Date();
+ if(diff<=0){
+  document.getElementById("timer").style.display="none";
+  document.getElementById("message").style.display="block";
+  return;
+ }
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ document.getElementById("timer").textContent=
+ `${d} يوم : ${h} ساعة : ${m} دقيقة : ${s} ثانية`;
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
