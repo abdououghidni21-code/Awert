@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09091b">
+<title>A Message For Yaqeen ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 30%,#332052,#101027 55%,#050510);
+ color:white;font-family:Cairo,sans-serif;
+ display:flex;justify-content:center;align-items:center;
+ overflow-x:hidden;text-align:center;padding:20px;
+}
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.5)}}
+.container{
+ width:100%;max-width:460px;position:relative;z-index:2;
+ padding:30px 22px;border:1px solid #ffffff25;
+ border-radius:30px;background:#ffffff0b;
+ backdrop-filter:blur(18px);
+ box-shadow:0 20px 80px #0008;
+}
+.symbol{font-size:55px;margin-bottom:5px}
+h1{font-size:31px;margin:5px 0;color:#e5c9ff}
+.subtitle{font-size:13px;color:#c4b5d8}
+.line{height:1px;background:linear-gradient(90deg,transparent,#c49aff,transparent);margin:25px 0}
+.countdown{display:flex;justify-content:center;gap:10px;direction:ltr;margin:25px 0}
+.unit{
+ background:#ffffff12;border:1px solid #ffffff20;
+ border-radius:15px;padding:12px 8px;min-width:65px;
+}
+.number{font-size:25px;font-weight:800;color:#e5c5ff}
+.unit small{font-size:10px;color:#c8bddb}
+.message{
+ display:none;animation:reveal 1.5s ease;
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(25px);filter:blur(8px)}
+ to{opacity:1;transform:none;filter:blur(0)}
+}
+.message h2{color:#e6c5ff;font-size:27px}
+.message p{line-height:2.1;font-size:15px;color:#eee4f7}
+.signature{color:#d9b6ff;font-weight:bold;font-size:18px}
+button{
+ background:linear-gradient(120deg,#9c6bce,#5744a8);
+ color:white;border:0;border-radius:25px;
+ padding:13px 27px;font-family:inherit;font-weight:bold;
+ margin-top:15px;cursor:pointer;
+}
+.hidden{display:none!important}
+.footer{font-size:11px;color:#9989af;margin-top:25px}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main class="container">
+ <div class="symbol">✦</div>
+ <h1>إلى يقين</h1>
+ <div class="subtitle">A little surprise for you ✨</div>
+
+ <div class="line"></div>
+
+ <section id="locked">
+  <div style="font-size:38px">🔐</div>
+  <h2>هناك رسالة تنتظرك...</h2>
+  <p class="subtitle">
+   بعض الكلمات تستحق أن تُقرأ في وقتها المناسب.
+   <br>
+   عودي عندما يبدأ العام الجديد ❤️
+  </p>
+
+  <div class="countdown">
+   <div class="unit"><div class="number" id="days">00</div><small>يوم</small></div>
+   <div class="unit"><div class="number" id="hours">00</div><small>ساعة</small></div>
+   <div class="unit"><div class="number" id="minutes">00</div><small>دقيقة</small></div>
+   <div class="unit"><div class="number" id="seconds">00</div><small>ثانية</small></div>
+  </div>
+
+  <p class="subtitle" id="waiting">العد التنازلي لبداية 2027 🎆</p>
+ </section>
+
+ <section id="unlocked" class="message hidden">
+  <div style="font-size:55px">🎆</div>
+  <h2>سنة سعيدة يا يقين!</h2>
+  <p>
+   مع أول لحظات هذا العام الجديد، حبيت تكون عندك
+   رسالة صغيرة تحمل أمنياتي لكِ.
+   <br><br>
+   أتمنى أن تكون سنة 2027 مليئة بالفرح والنجاحات
+   واللحظات الجميلة، وأن تجدي فيها أسباباً كثيرة للابتسام.
+   <br><br>
+   أتمنى لكِ أياماً أجمل من التي مضت،
+   وأحلاماً تتحقق واحدة تلو الأخرى،
+   وأن يبقى التفاؤل رفيقك طوال السنة.
+   <br><br>
+   شكراً لأنك شخص مميز، وأتمنى أن تحمل لكِ
+   هذه السنة كل الخير الذي تستحقينه.
+  </p>
+  <div class="line"></div>
+  <div class="signature">كل عام وأنتِ بخير يا يقين ❤️</div>
+  <p class="subtitle">Welcome to 2027 ✨</p>
+ </section>
+
+ <div class="footer">A special moment • 01.01.2027</div>
+</main>
+
+<script>
+// تاريخ فتح الرسالة: منتصف الليل بالتوقيت المحلي
+const target=new Date(2027,0,1,0,0,0).getTime();
+
+function update(){
+ const now=Date.now();
+ const diff=target-now;
+
+ if(diff<=0){
+  $('locked').classList.add('hidden');
+  $('unlocked').classList.remove('hidden');
+  document.title='Happy New Year Yaqeen ✨';
+  return;
+ }
+
+ $('days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+ $('hours').textContent=String(Math.floor(diff/3600000)%24).padStart(2,'0');
+ $('minutes').textContent=String(Math.floor(diff/60000)%60).padStart(2,'0');
+ $('seconds').textContent=String(Math.floor(diff/1000)%60).padStart(2,'0');
+}
+function $(id){return document.getElementById(id)}
+
+update();
+setInterval(update,1000);
+
+// نجوم متحركة
+for(let i=0;i<75;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ const size=Math.random()*3+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*3+'s';
+ $('stars').appendChild(s);
+}
+</script>
+</body>
+</html>
