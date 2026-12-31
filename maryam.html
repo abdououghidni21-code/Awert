@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Maryam 🎀</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;text-align:center;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#ffb6d5,#e6a5ee,#a98be9);
+}
+.sky{position:fixed;inset:0;pointer-events:none}
+.float{
+ position:absolute;bottom:-50px;
+ font-size:24px;animation:up linear infinite;
+}
+@keyframes up{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+.card{
+ position:relative;z-index:2;
+ width:100%;max-width:440px;padding:32px 22px;
+ border-radius:30px;background:#ffffff30;
+ border:1px solid #ffffff80;
+ backdrop-filter:blur(12px);
+ box-shadow:0 12px 50px #9e4b9e35;
+}
+h1{font-size:34px;color:#fff4fb}
+.ribbon{font-size:55px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-9px)}}
+.tagline{
+ background:#ffffff45;border-radius:20px;
+ padding:13px;font-size:17px;color:#fff;
+}
+#timer{
+ margin:23px 0;padding:17px 8px;
+ border-radius:17px;background:#ffffff30;
+ font-size:20px;font-weight:bold;
+}
+#message{display:none;animation:show 1.5s ease}
+@keyframes show{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.note{
+ padding:20px;margin-top:18px;
+ border-radius:20px;background:#ffffff35;
+ line-height:2.1;font-size:16px;
+}
+.small{font-size:12px;margin-top:22px;color:#fff5ff}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+
+<div class="card">
+ <div class="ribbon">🎀</div>
+ <h1>Hey Maryam! 💗</h1>
+ <div class="tagline">To the cutest Maryam ever 🧸💕</div>
+
+ <div id="timer">جاري الحساب...</div>
+
+ <div id="message">
+  <div class="ribbon">🩷</div>
+  <h2>Happy New Year, Maryam!</h2>
+  <div class="note">
+   Hey Maryam! 🎀
+   <br><br>
+   سنة جديدة سعيدة عليكِ!
+   <br>
+   نتمنالك عام مليان بالضحكة،
+   واللحظات الحلوة، والمفاجآت الجميلة.
+   <br><br>
+   خلي ابتسامتك ديما منوّرة،
+   وخلي أيامك كلها لطافة وسعادة.
+   <br><br>
+   You deserve all the lovely things! 🧸
+   <br><br>
+   **Stay cute, stay amazing! 💗**
+  </div>
+ </div>
+
+ <div class="small">Made with a little bit of pink magic ✨</div>
+</div>
+
+<script>
+const sky=document.getElementById("sky");
+const emojis=["💗","🎀","💕","✨","🧸","🌸"];
+for(let i=0;i<28;i++){
+ const e=document.createElement("div");
+ e.className="float";
+ e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+ e.style.left=Math.random()*100+"%";
+ e.style.animationDuration=(6+Math.random()*9)+"s";
+ e.style.animationDelay=(-Math.random()*12)+"s";
+ sky.appendChild(e);
+}
+
+const target=new Date(2027,0,1,0,0,0);
+function update(){
+ const diff=target-new Date();
+ if(diff<=0){
+  document.getElementById("timer").style.display="none";
+  document.getElementById("message").style.display="block";
+  return;
+ }
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ document.getElementById("timer").textContent=
+ `${d} يوم : ${h} ساعة : ${m} دقيقة : ${s} ثانية`;
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
